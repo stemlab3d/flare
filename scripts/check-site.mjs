@@ -1,0 +1,10 @@
+import { readFile, access } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+assert.match(html, /<html lang="en">/);
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+assert.equal(new Set(ids).size, ids.length, 'HTML IDs must be unique');
+for (const [, anchor] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(anchor), `Missing anchor: ${anchor}`);
+for (const [, path] of html.matchAll(/(?:src|href)="(\/[^"#]+)"/g)) await access(new URL(`../public${path}`, import.meta.url));
+for (const id of ['heels', 'flats', 'sandals']) assert.ok(ids.includes(`tab-${id}`));
+console.log('Site checks passed: English document, unique IDs, navigation anchors, local assets, and style tabs.');

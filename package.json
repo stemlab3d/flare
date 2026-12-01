@@ -1,0 +1,14 @@
+﻿{
+  "name": "huidong-shoes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An editorial introduction to Huidong women's footwear",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "node scripts/check-site.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
